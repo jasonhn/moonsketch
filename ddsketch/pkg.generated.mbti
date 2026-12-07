@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "jasonhn/moonsketch/ddsketch"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct DDSketch {
+  alpha : Double
+  gamma : Double
+  ln_gamma : Double
+  min_indexable : Double
+  max_bins : Int32
+  // private fields
+}
+pub fn DDSketch::add(Self, Double) -> Unit
+pub fn DDSketch::add_weighted(Self, Double, Int64) -> Unit
+pub fn DDSketch::cdf(Self, Double) -> Double?
+pub fn DDSketch::count(Self) -> Int64
+pub fn DDSketch::from_bytes(Bytes) -> Self?
+pub fn DDSketch::max(Self) -> Double?
+pub fn DDSketch::mean(Self) -> Double?
+pub fn DDSketch::merge(Self, Self) -> Self
+pub fn DDSketch::min(Self) -> Double?
+pub fn DDSketch::new(alpha? : Double, max_bins? : Int32) -> Self
+pub fn DDSketch::quantile(Self, Double) -> Double?
+pub fn DDSketch::relative_accuracy(Self) -> Double
+pub fn DDSketch::sum(Self) -> Double
+pub fn DDSketch::to_bytes(Self) -> Bytes
+
+// Type aliases
+
+// Traits
