@@ -1,0 +1,38 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "jasonhn/moonsketch/topk"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct HeavyHitter {
+  key : String
+  count : Int64
+  error : Int64
+}
+pub fn HeavyHitter::lower_bound(Self) -> Int64
+
+#derive(Eq, @debug.Debug)
+pub struct SpaceSaving {
+  capacity : Int32
+  // private fields
+}
+pub fn SpaceSaving::add(Self, String) -> Unit
+pub fn SpaceSaving::add_weighted(Self, String, Int64) -> Unit
+pub fn SpaceSaving::heavy_hitters(Self, Double) -> Array[HeavyHitter]
+pub fn SpaceSaving::max_error_bound(Self) -> Int64
+pub fn SpaceSaving::merge(Self, Self) -> Self
+pub fn SpaceSaving::new(capacity? : Int32) -> Self
+pub fn SpaceSaving::query(Self, String) -> HeavyHitter?
+pub fn SpaceSaving::top(Self, Int32) -> Array[HeavyHitter]
+pub fn SpaceSaving::total_count(Self) -> Int64
+
+// Type aliases
+
+// Traits
