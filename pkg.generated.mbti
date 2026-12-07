@@ -1,11 +1,48 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "jasonhn/moonsketch"
 
+import {
+  "jasonhn/moonsketch/ddsketch",
+  "jasonhn/moonsketch/hll",
+  "jasonhn/moonsketch/tdigest",
+  "jasonhn/moonsketch/topk",
+  "moonbitlang/core/debug",
+}
+
 // Values
+pub fn new_ddsketch(alpha? : Double, max_bins? : Int32) -> @ddsketch.DDSketch
+
+pub fn new_hll(precision? : Int32) -> @hll.HyperLogLog
+
+pub fn new_space_saving(capacity? : Int32) -> @topk.SpaceSaving
+
+pub fn new_tdigest(compression? : Double) -> @tdigest.TDigest
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub struct TelemetrySnapshot {
+  request_count : Int64
+  unique_actors : Int64
+  p50_ms : Double?
+  p95_ms : Double?
+  p99_ms : Double?
+  trimmed_mean_ms : Double?
+  top_routes : Array[@topk.HeavyHitter]
+}
+
+#derive(Eq, @debug.Debug)
+pub struct TelemetryWindow {
+  latency_dd : @ddsketch.DDSketch
+  latency_td : @tdigest.TDigest
+  actors_hll : @hll.HyperLogLog
+  routes_topk : @topk.SpaceSaving
+}
+pub fn TelemetryWindow::merge(Self, Self) -> Self?
+pub fn TelemetryWindow::new(alpha? : Double, tdigest_compression? : Double, hll_precision? : Int32, topk_capacity? : Int32) -> Self
+pub fn TelemetryWindow::record(Self, String, String, Double) -> Unit
+pub fn TelemetryWindow::snapshot(Self, top_n? : Int32) -> TelemetrySnapshot
 
 // Type aliases
 
