@@ -1,0 +1,43 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "jasonhn/moonsketch/tdigest"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct Centroid {
+  mean : Double
+  weight : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub struct TDigest {
+  compression : Double
+  // private fields
+}
+pub fn TDigest::add(Self, Double) -> Unit
+pub fn TDigest::add_weighted(Self, Double, Double) -> Unit
+pub fn TDigest::cdf(Self, Double) -> Double?
+pub fn TDigest::centroid_count(Self) -> Int32
+pub fn TDigest::compress(Self) -> Unit
+pub fn TDigest::count(Self) -> Double
+pub fn TDigest::from_bytes(Bytes) -> Self?
+pub fn TDigest::max(Self) -> Double?
+pub fn TDigest::mean(Self) -> Double?
+pub fn TDigest::merge(Self, Self) -> Self
+pub fn TDigest::min(Self) -> Double?
+pub fn TDigest::new(compression? : Double) -> Self
+pub fn TDigest::quantile(Self, Double) -> Double?
+pub fn TDigest::sum(Self) -> Double
+pub fn TDigest::to_bytes(Self) -> Bytes
+pub fn TDigest::trimmed_mean(Self, Double, Double) -> Double?
+
+// Type aliases
+
+// Traits
