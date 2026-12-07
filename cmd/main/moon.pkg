@@ -1,5 +1,5 @@
-// import {
-//   "username/moonsketch" @lib,
-// }
+import {
+  "jasonhn/moonsketch" @lib,
+}
 
 pkgtype(kind: "executable")
